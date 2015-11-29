@@ -54,6 +54,14 @@ SlickGrid exposes the following events:
 (args is an object with "rows" property)
 * onCellCssStylesChanged  
 (args is an object with "key" and "hash" properties)
+* onBeforeFooterRowCellDestroy  
+(args is an object with "node" and "column" properties)
+* onFooterRowCellRendered  
+(args is an object with "node" and "column" properties)
+* onHeaderMouseEnter  
+(args is an object with "column" property)
+* onHeaderMouseLeave  
+(args is an object with "column" property)
 
 You can subscribe to the above events using a syntax similar to:
 
@@ -61,9 +69,10 @@ You can subscribe to the above events using a syntax similar to:
         //event handling code.
     });
 
-The handler is called with these arguments:
-e: Slick.EventData, which mimics the jQuery EventData.
-args: event specific data
+The handler is called with these arguments:  
+e: Slick.EventData, which mimics the jQuery EventData.  
+args: event specific data  
+
 Event handlers can also be removed with
 
     gridInstance.onXYZEvent.unsubscribe(fn);
